@@ -6,8 +6,8 @@
     <title>3D Глобальный киберглобус мониторинга</title>
     <link rel="stylesheet" href="/css/style.css" />
     <style>
-        /* Дополнительные стили для космической атмосферы */
-        #map-container {
+       
+     #map-container {
             position: absolute; top: 0; left: 0; width: 100vw; height: 75vh;
             background: radial-gradient(circle, #111726 0%, #070a12 100%);
             overflow: hidden; z-index: 1;
@@ -154,7 +154,7 @@
             });
             ctx.globalAlpha = 1.0;
 
-            // Отрисовываем лазерные вспышки кибератак (Kaspersky Style)
+            // Отрисовываем лазерные вспышки кибератак 
             attacks.forEach(function(atk, index) {
                 var cosX = Math.cos(rotationX), sinX = Math.sin(rotationX);
                 var cosY = Math.cos(rotationY), sinY = Math.sin(rotationY);
@@ -187,7 +187,7 @@
                     ctx.stroke();
 
                     atk.r += 0.8;
-                    if (atk.r > 30) attacks.splice(index, 1); // Удаляем старую вспышку
+                    if (atk.r > 30) attacks.splice(index, 1); 
                 }
             });
 
