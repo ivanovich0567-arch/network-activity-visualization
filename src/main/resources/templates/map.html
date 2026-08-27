@@ -5,7 +5,7 @@
     <title>CyberThreat Matrix</title>
     <!-- Подключение стилей -->
     <link rel="stylesheet" href="/css/style.css">
-    <!-- Иконки Font Awesome -->
+    <!-- Иконки  -->
     <script src="https://kit.fontawesome.com/c452f6019d.js" crossorigin="anonymous"></script>
 </head>
 <body style="background-color:#000; color:#0F0; font-family:'Courier New', monospace;">
@@ -15,10 +15,10 @@
     <div>SYSTEM MATRIX STATUS: <span id="status-text">ONLINE</span></div>
 </div>
 
-<!-- КНОПКА ВОЗВРАТА НА СФЕРУ -->
+<!-- кнопка возрата -->
 <a class="btn-start" th:href="@{/sphere}"><i class="fa-solid fa-globe"></i> Включить 3D Сферу</a>
 
-<!-- БОЛЬШОЙ БЛОК ДЛЯ КАРТЫ -->
+<!-- карта -->
 <div id="map-container">
     <svg id="cyber-svg"
          width="100%"
@@ -41,7 +41,7 @@
             <line x1="0" y1="420" x2="900" y2="420"/>
         </g>
 
-        <!-- КОНТУР МИРА -->
+        <!-- контур карты -->
         <image href="/images/world-map.svg" x="0" y="0" width="900" height="450"></image>
 
         <!-- Точки атак -->
