@@ -43,7 +43,7 @@ public class NetworkEventController {
 
         int index = random.nextInt(countries.length);
 
-        // Вносим небольшую случайную погрешность в координаты, чтобы точки не накладывались ровно друг на друга
+        // Вносим небольшую случайную погрешность в координаты
         double randomLat = coords[index][0] + (random.nextDouble() - 0.5) * 2;
         double randomLng = coords[index][1] + (random.nextDouble() - 0.5) * 2;
 
