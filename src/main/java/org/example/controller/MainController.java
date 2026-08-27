@@ -8,7 +8,6 @@ public class MainController {
 
     @GetMapping({"/", "/map"})
     public String showMapPage() {
-        // ИСПРАВЛЕНО: теперь сервер возвращает именно плоскую кибер-карту flat-map
         return "flat-map";
     }
 
