@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dot.setAttribute('cx', x);
         dot.setAttribute('cy', y);
         dot.setAttribute('r', Math.random() > 0.7 ? 5 : 3); // Случайный размер узла атаки
-        dot.setAttribute('fill', '#FF0055'); // Хакерский ярко-красный цвет
+        dot.setAttribute('fill', '#FF0055'); 
         dot.setAttribute('class', 'attack-dot');
 
         if (dotsContainer) {
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 5000);
     }
 
-    // Загружаем данные атак с бэкенда Spring Boot
+    // Загружаем данные атак с бэкенда 
     fetch('/api/events')
         .then(res => res.json())
         .then(events => {
@@ -73,8 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch(err => console.error("Ошибка загрузки точек атак с бэкенда:", err));
 
 
-    // --- ИНТЕРАКТИВНЫЙ КЛИК ПО МАТЕРИКАМ (С ЗАЩИТОЙ ОТ ПЕРЕХВАТА) ---
-    // Ищем пути строго внутри SVG, игнорируя любые сторонние плагины и переводчики
+    // --- Клики по материка ---
+    // Ищем пути строго внутри SVG
     const mapPaths = document.querySelectorAll('#cyber-svg .cyber-map path');
 
     mapPaths.forEach((path, index) => {
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
         path.style.pointerEvents = 'auto';
 
         path.addEventListener('click', (event) => {
-            // Останавливаем дальнейшее всплытие клика, чтобы сторонние плагины его не забирали
+            // Останавливаем дальнейшее всплытие клика
             event.stopPropagation();
             event.preventDefault();
 
