@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>CyberThreat Matrix</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css?v=2}"/>
+    <style>
+        /* Стильный неоновый эффект для линий карты */
+        .cyber-grid line {
+            stroke: #00FF66;
+            stroke-width: 0.5px;
+        }
+        .cyber-map path {
+            /* Добавляем темную полупрозрачную заливку материкам для объема */
+            fill: rgba(0, 255, 102, 0.04);
+            stroke: #00FF66;
+            stroke-width: 0.8px;
+            filter: drop-shadow(0px 0px 2px rgba(0, 255, 102, 0.5));
+            transition: all 0.3s ease;
+        }
+        /* Подсветка материков при наведении курсора */
+        .cyber-map path:hover {
+            fill: rgba(0, 255, 102, 0.15);
+            stroke: #fff;
+            cursor: pointer;
+            filter: drop-shadow(0px 0px 8px #00FF66);
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal-layout">
+
+    <!-- вверх панель-->
+    <header id="header">
+        <h1>CYBERTHREAT GEOSPATIAL MATRIX TERMINAL</h1>
+        <div class="matrix-status">SYSTEM MATRIX STATUS: <span id="status-text">ONLINE</span></div>
+    </header>
+
+    <!-- Левая панель с виджитами -->
+    <aside class="side-panel left-panel">
+        <a class="btn-start" th:href="@{/sphere}">🌐 Включить 3D Сферу</a>
+
+        <div class="widget">
+            <h3>[ 📊 SYSTEM LOAD ]</h3>
+            <div class="progress-bar-container">
+                <div class="progress-label">CORE PROXIES: <span id="cpu-text">45%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width: 45%;"></div></div>
+            </div>
+            <div class="progress-bar-container" style="margin-top: 10px;">
+                <div class="progress-label">NET OVERFLOW: <span id="net-text">21%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="net-bar" style="width: 21%;"></div></div>
+            </div>
+        </div>
+
+        <div class="widget">
+            <h3>[ ⚡ THREAT LEVEL ]</h3>
+            <div class="threat-status neon-red animate-pulse">CRITICAL OVERLOAD</div>
+        </div>
+
+        <!--  Индикатор сетевой задержки (Пинг) -->
+        <div class="widget">
+            <h3>[ 📡 NETWORK LATENCY ]</h3>
+            <div style="font-size: 11px; padding: 4px 0;">
+                SERVER PING: <span id="ping-text" style="color: #00ff66; font-weight: bold;">24 ms</span>
+                <span class="animate-pulse" style="color: #00ff66; margin-left: 5px;">●</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- цетр карта -->
+    <div id="map-container">
+        <svg id="cyber-svg"
+             xmlns="http://w3.org"
+             width="100%"
+             height="100%"
+             viewBox="0 0 900 500"
+             preserveAspectRatio="xMidYMid meet">
+
+
+        <!-- сетка и декоративные элементы интерфейса -->
+            <g class="cyber-grid" fill="#00FF66" opacity="0.1" font-size="8" font-family="Courier New">
+                <text x="50" y="30">SYS_MATRIX_LOADED: 100%</text>
+                <text x="50" y="100">00 11 0000 1 11 0000 111000 11</text>
+
+                <!-- Дополнительные хакерские надписи для реализма -->
+                <text x="730" y="30" font-size="9" opacity="0.4">SECURE_ZONE: ACTIVE</text>
+                <text x="50" y="470" font-size="9" opacity="0.4">ANTENNA_SIG: 98.4% (NODE_7)</text>
+
+                <!-- Декоративные радары-прицелы по углам карты -->
+                <circle cx="100" cy="120" r="40" fill="none" stroke="#00FF66" stroke-width="0.5" stroke-dasharray="2 4"/>
+                <circle cx="100" cy="120" r="4" fill="#00FF66"/>
+
+                <circle cx="800" cy="380" r="50" fill="none" stroke="#00FF66" stroke-width="0.5" stroke-dasharray="4 4"/>
+                <line x1="800" y1="320" x2="800" y2="440" stroke="#00FF66" stroke-width="0.5"/>
+                <line x1="740" y1="380" x2="860" y2="380" stroke="#00FF66" stroke-width="0.5"/>
+
+                <!-- Линии сетки -->
+                <line x1="150" y1="0" x2="150" y2="500"/>
+                <line x1="300" y1="0" x2="300" y2="500"/>
+                <line x1="450" y1="0" x2="450" y2="500"/>
+                <line x1="600" y1="0" x2="600" y2="500"/>
+                <line x1="750" y1="0" x2="750" y2="500"/>
+
+                <line x1="0" y1="100" x2="900" y2="100"/>
+                <line x1="0" y1="200" x2="900" y2="200"/>
+                <line x1="0" y1="300" x2="900" y2="300"/>
+                <line x1="0" y1="400" x2="900" y2="400"/>
+            </g>
+
+            <!-- карта -->
+            <g class="cyber-map" fill="none" stroke="#00FF66" stroke-width="0.8" opacity="0.6">
+                <!-- Северная Америка, Канада, Гренландия и Аляска -->
+                <path d="M60,110 L50,95 L65,75 L100,70 L115,50 L140,40 L165,42 L150,65 L170,75 L155,90 L210,105 L245,135 L260,165 L242,175 L252,192 L225,215 L200,205 L165,210 L155,185 L145,182 L142,165 L115,152 L95,145 L72,142 L80,118 Z" />
+                <path d="M175,32 L195,30 L220,45 L190,65 L170,55 Z" /> <!-- Гренландия -->
+
+                <!-- Южная Америка -->
+                <path d="M225,217 L232,228 L255,248 L272,275 L265,310 L245,355 L215,415 L198,455 L190,455 L182,410 L170,360 L160,310 L148,255 L162,238 L185,232 Z" />
+
+                <!-- Африка -->
+                <path d="M410,210 L445,202 L475,218 L505,212 L528,242 L515,290 L498,350 L465,412 L448,432 L440,412 L418,350 L388,312 L368,265 L378,232 Z" />
+                <path d="M496,362 L506,372 L496,402 L486,382 Z" /> <!-- Мадагаскар -->
+
+                <!-- Европа, Скандинавия, Азия и Дальний Восток -->
+                <path d="M368,165 L395,168 L405,172 L432,202 L480,202 L535,212 L570,222 L612,227 L650,227 L662,232 L682,237 L705,268 L688,282 L665,252 L655,235 L610,265 L590,265 L570,222 L515,290 L505,212 L475,218 L445,202 L410,210 L378,232 L368,265 L350,158 L368,145 L382,150 L395,138 L418,138 L430,120 L425,100 L440,105 L458,70 L472,62 L482,72 L468,105 L500,105 L550,95 L630,90 L710,95 L795,105 L845,125 L850,145 L825,165 L795,172 L812,210 L775,242 L735,242 L708,215 L660,230 Z" />
+
+                <!-- Острова Европы и Азии -->
+                <path d="M348,110 L365,105 L372,118 L355,122 Z" /> <!-- Исландия -->
+                <path d="M375,115 L388,110 L392,125 L382,130 Z" /> <!-- Великобритания -->
+                <path d="M365,122 L372,120 L372,132 L365,132 Z" /> <!-- Ирландия -->
+                <path d="M798,148 L812,162 L802,192 L788,172 Z" /> <!-- Япония -->
+                <path d="M782,120 L792,125 L785,155 L778,150 Z" /> <!-- Сахалин -->
+
+                <!-- Малайский архипелаг и Филиппины (Индонезия) -->
+                <path d="M670,285 L690,280 L710,295 L690,305 Z" /><path d="M715,265 L730,260 L735,285 L720,290 Z" />
+                <path d="M710,295 L750,295 L760,315 L730,320 Z" /><path d="M752,280 L775,280 L785,305 L760,310 Z" />
+
+                <!-- Австралия и Новая Зеландия -->
+                <path d="M710,332 L742,317 L792,337 L812,372 L802,412 L742,417 L717,382 Z" />
+                <path d="M818,422 L832,442 L822,452 Z M832,412 L842,427 L837,437 Z" />
+            </g>
+
+            <!-- Точки атак (Используем класс dots для совместимости с flat-map.js) -->
+            <g class="dots"></g>
+        </svg>
+    </div>
+
+    <!-- Правая панель -->
+    <aside class="side-panel right-panel">
+        <div class="widget log-widget">
+            <h3>[ 🗒️ LIVE ACTIVITY LOG ]</h3>
+            <div id="log-console" class="log-console"></div>
+        </div>
+    </aside>
+</div>
+
+<!-- Подключаем логику карты и симуляцию виджетов  -->
+<script th:src="@{/js/flat-map.js}"></script>
+<script th:src="@{/js/matrix-simulation.js}"></script>
+</body>
+</html>

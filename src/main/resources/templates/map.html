@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>CyberThreat Matrix</title>
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Иконки Font Awesome -->
+    <script src="https://kit.fontawesome.com/c452f6019d.js" crossorigin="anonymous"></script>
+</head>
+<body style="background-color:#000; color:#0F0; font-family:'Courier New', monospace;">
+
+<div id="header">
+    <h1>CYBERTHREAT GEOSPATIAL MATRIX TERMINAL</h1>
+    <div>SYSTEM MATRIX STATUS: <span id="status-text">ONLINE</span></div>
+</div>
+
+<!-- КНОПКА ВОЗВРАТА НА СФЕРУ -->
+<a class="btn-start" th:href="@{/sphere}"><i class="fa-solid fa-globe"></i> Включить 3D Сферу</a>
+
+<!-- БОЛЬШОЙ БЛОК ДЛЯ КАРТЫ -->
+<div id="map-container">
+    <svg id="cyber-svg"
+         width="100%"
+         height="600px"
+         viewBox="0 0 900 450" preserveAspectRatio="xMidYMid meet">
+        <!-- ФОНОВЫЕ КОДЫ И СЕТКА -->
+        <g fill="#0F0" opacity="0.1" font-size="8" font-family="Courier New">
+            <text x="50" y="70">00 11 0000 1 11 0000 111000 11</text>
+            <line x1="150" y1="0" x2="150" y2="450"/>
+            <line x1="300" y1="0" x2="300" y2="450"/>
+            <line x1="450" y1="0" x2="450" y2="450"/>
+            <line x1="600" y1="0" x2="600" y2="450"/>
+            <line x1="750" y1="0" x2="750" y2="450"/>
+
+            <line x1="0" y1="70" x2="900" y2="70"/>
+            <line x1="0" y1="140" x2="900" y2="140"/>
+            <line x1="0" y1="210" x2="900" y2="210"/>
+            <line x1="0" y1="280" x2="900" y2="280"/>
+            <line x1="0" y1="350" x2="900" y2="350"/>
+            <line x1="0" y1="420" x2="900" y2="420"/>
+        </g>
+
+        <!-- КОНТУР МИРА -->
+        <image href="/images/world-map.svg" x="0" y="0" width="900" height="450"></image>
+
+        <!-- Точки атак -->
+        <g class="dots"></g>
+    </svg>
+</div>
+
+<script src="/js/flat-map.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<div xmlns:th="http://thymeleaf.org" th:fragment="sphere-sidebar">
+
+    <!-- Левая панель -->
+    <div class="side-panel left-panel" style="position: absolute; top: 120px; left: 20px; width: 220px; z-index: 9999; display: flex; flex-direction: column; gap: 15px;">
+
+        <!-- Виджет нагрузки -->
+        <div class="widget" style="background: rgba(7, 10, 15, 0.85); border: 1px solid rgba(0, 255, 102, 0.3); padding: 10px; font-family: 'Courier New', monospace; box-shadow: 0 0 10px rgba(0, 255, 102, 0.05);">
+            <h3 style="margin: 0 0 8px 0; font-size: 11px; border-bottom: 1px dashed rgba(0, 255, 102, 0.5); padding-bottom: 4px; text-transform: uppercase;">[ 📊 SYSTEM LOAD ]</h3>
+            <div class="progress-bar-container">
+                <div class="progress-label" style="font-size: 10px; margin-bottom: 2px; color: #e6edf3;">CORE PROXIES: <span id="cpu-text">45%</span></div>
+                <div class="progress-bar" style="border: 1px solid #00ff66; height: 6px; background: #070a0f;"><div class="progress-fill" id="cpu-bar" style="height: 100%; background-color: #00ff66; box-shadow: 0 0 6px #00ff66; transition: width 0.4s ease; width: 45%;"></div></div>
+            </div>
+            <div class="progress-bar-container" style="margin-top: 10px;">
+                <div class="progress-label" style="font-size: 10px; margin-bottom: 2px; color: #e6edf3;">NET OVERFLOW: <span id="net-text">21%</span></div>
+                <div class="progress-bar" style="border: 1px solid #00ff66; height: 6px; background: #070a0f;"><div class="progress-fill" id="net-bar" style="height: 100%; background-color: #00ff66; box-shadow: 0 0 6px #00ff66; transition: width 0.4s ease; width: 21%;"></div></div>
+            </div>
+        </div>
+
+        <!-- Виджет пинга -->
+        <div class="widget" style="background: rgba(7, 10, 15, 0.85); border: 1px solid rgba(0, 255, 102, 0.3); padding: 10px; font-family: 'Courier New', monospace; box-shadow: 0 0 10px rgba(0, 255, 102, 0.05);">
+            <h3 style="margin: 0 0 8px 0; font-size: 11px; border-bottom: 1px dashed rgba(0, 255, 102, 0.5); padding-bottom: 4px; text-transform: uppercase;">[ 📡 NETWORK LATENCY ]</h3>
+            <div style="font-size: 11px; padding: 4px 0; font-family: monospace;">
+                SERVER PING: <span id="ping-text" style="color: #00ff66; font-weight: bold;">24 ms</span>
+                <span class="animate-pulse" style="color: #00ff66; margin-left: 5px;">●</span>
+            </div>
+        </div>
+    </div>
+
+</div>

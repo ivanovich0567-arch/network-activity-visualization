@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>3D Глобальный киберглобус мониторинга</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+        /* Дополнительные стили для космической атмосферы */
+        #map-container {
+            position: absolute; top: 0; left: 0; width: 100vw; height: 75vh;
+            background: radial-gradient(circle, #111726 0%, #070a12 100%);
+            overflow: hidden; z-index: 1;
+        }
+        canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+        canvas:active { cursor: grabbing; }
+        .nav-btn {
+            position: absolute; top: 25px; left: 20px; z-index: 9999;
+            background: #00ff66; color: #0b0e14; border: 1px solid #00ff66;
+            padding: 8px 15px; font-weight: bold; border-radius: 4px; cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.4); text-transform: uppercase; font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="header">
+    <h1>CYBERTHREAT 3D SPHERE MONITORING</h1>
+    <div style="font-size: 11px; margin-top: 3px;">РЕЖИМ: <span style="color: #00ff66; font-weight: bold;">ТРЕХМЕРНАЯ СФЕРА (KASPERSKY STYLE)</span></div>
+</div>
+
+<!-- Кнопка возврата на плоскую карту -->
+<button class="nav-btn" onclick="location.href='/'">➡️ Плоская карта</button>
+
+<div id="controls">
+    <button id="toggle-btn" class="btn-stop">Остановить</button>
+</div>
+<div th:replace="~{fragments/sphere-widgets :: sphere-sidebar}"></div>
+
+<!-- Контейнер для 3D Глобуса -->
+<div id="map-container">
+    <canvas id="globeCanvas"></canvas>
+</div>
+
+<!-- Панель логов внизу экрана -->
+<div id="log-panel">
+    <div style="color: #888; margin-bottom: 5px; font-size: 11px;">==== ЦЕНТР УПРАВЛЕНИЯ КИБЕРСФЕРОЙ ЗАПУЩЕН ====</div>
+    <div id="log-container"></div>
+</div>
+
+<script>
+    var isMonitoringActive = true;
+    var monitorInterval = null;
+
+    // Математическая модель точек материков на сфере
+    var globePoints = [];
+    var attacks = [];
+    var rotationX = 0, rotationY = 0;
+    var targetRotationX = 0.5, targetRotationY = 0.5;
+    var isDragging = false;
+    var previousMousePosition = { x: 0, y: 0 };
+
+    // Генерируем точки материков на шаре для автономности
+    function generateGlobeData() {
+        for (var i = 0; i < 800; i++) {
+            var lat = (Math.random() - 0.5) * Math.PI;
+            var lng = (Math.random() - 0.5) * 2 * Math.PI;
+            // Фильтруем точки, создавая очертания похожие на Землю
+            if ((lng > -2 && lng < -0.5 && lat > -0.5 && lat < 1) ||
+                (lng > 0.5 && lng < 2.5 && lat > -0.2 && lat < 1.2) ||
+                (lng > 1.8 && lng < 2.8 && lat > -1 && lat < -0.3)) {
+                globePoints.push({ lat: lat, lng: lng, color: '#00ff66' });
+            } else {
+                if (Math.random() > 0.85) globePoints.push({ lat: lat, lng: lng, color: '#1e293b' }); // Космическая пыль
+            }
+        }
+    }
+
+    window.onload = function() {
+        var canvas = document.getElementById('globeCanvas');
+        var ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = canvas.clientWidth;
+            canvas.height = canvas.clientHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+        generateGlobeData();
+
+        // Логика вращения глобуса мышкой
+        canvas.addEventListener('mousedown', function(e) {
+            isDragging = true;
+            previousMousePosition = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('mousemove', function(e) {
+            if (!isDragging) return;
+            var deltaX = e.clientX - previousMousePosition.x;
+            var deltaY = e.clientY - previousMousePosition.y;
+            targetRotationY += deltaX * 0.005;
+            targetRotationX += deltaY * 0.005;
+            previousMousePosition = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('mouseup', function() { isDragging = false; });
+
+        // Главный цикл рендеринга 3D шара
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            var radius = Math.min(canvas.width, canvas.height) * 0.35;
+            var cx = canvas.width / 2;
+            var cy = canvas.height / 2;
+
+            // Плавное вращение глобуса
+            rotationX += (targetRotationX - rotationX) * 0.1;
+            rotationY += (targetRotationY - rotationY) * 0.1;
+            if (!isDragging) targetRotationY += 0.002; // Медленное автовращение
+
+            // Рисуем светящуюся неоновую атмосферу вокруг шара
+            var glow = ctx.createRadialGradient(cx, cy, radius * 0.8, cx, cy, radius * 1.1);
+            glow.addColorStop(0, 'rgba(0, 255, 102, 0.05)');
+            glow.addColorStop(1, 'rgba(0, 255, 102, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath(); ctx.arc(cx, cy, radius * 1.1, 0, Math.PI * 2); ctx.fill();
+
+            // Рисуем сам каркас сферы
+            ctx.strokeStyle = 'rgba(30, 41, 59, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.stroke();
+
+            // Отрисовываем 3D точки суши Земли
+            globePoints.forEach(function(pt) {
+                // Матрица 3D поворота координат шара
+                var cosX = Math.cos(rotationX), sinX = Math.sin(rotationX);
+                var cosY = Math.cos(rotationY), sinY = Math.sin(rotationY);
+
+                var x1 = Math.cos(pt.lat) * Math.sin(pt.lng);
+                var y1 = Math.sin(pt.lat);
+                var z1 = Math.cos(pt.lat) * Math.cos(pt.lng);
+
+                var x2 = x1 * cosY - z1 * sinY;
+                var z2 = x1 * sinY + z1 * cosY;
+                var y3 = y1 * cosX - z2 * sinX;
+                var z3 = y1 * sinX + z2 * cosX;
+
+                if (z3 > 0) { // Отрисовываем только видимую переднюю сторону сферы
+                    var screenX = cx + x2 * radius;
+                    var screenY = cy + y3 * radius;
+                    var size = z3 * 2;
+                    ctx.fillStyle = pt.color;
+                    ctx.globalAlpha = z3;
+                    ctx.fillRect(screenX, screenY, size, size);
+                }
+            });
+            ctx.globalAlpha = 1.0;
+
+            // Отрисовываем лазерные вспышки кибератак (Kaspersky Style)
+            attacks.forEach(function(atk, index) {
+                var cosX = Math.cos(rotationX), sinX = Math.sin(rotationX);
+                var cosY = Math.cos(rotationY), sinY = Math.sin(rotationY);
+
+                var x1 = Math.cos(atk.lat) * Math.sin(atk.lng);
+                var y1 = Math.sin(atk.lat);
+                var z1 = Math.cos(atk.lat) * Math.cos(atk.lng);
+
+                var x2 = x1 * cosY - z1 * sinY;
+                var z2 = x1 * sinY + z1 * cosY;
+                var y3 = y1 * cosX - z2 * sinX;
+                var z3 = y1 * sinX + z2 * cosX;
+
+                if (z3 > 0) {
+                    var screenX = cx + x2 * radius;
+                    var screenY = cy + y3 * radius;
+
+                    // Рисуем расширяющуюся взрывную волну атаки
+                    ctx.strokeStyle = '#ff0055';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(screenX, screenY, atk.r, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Маленький лазерный луч, бьющий в космос
+                    ctx.strokeStyle = 'rgba(255, 0, 85, ' + (1 - atk.r/30) + ')';
+                    ctx.beginPath();
+                    ctx.moveTo(screenX, screenY);
+                    ctx.lineTo(screenX + (x2 * 30), screenY + (y3 * 30));
+                    ctx.stroke();
+
+                    atk.r += 0.8;
+                    if (atk.r > 30) attacks.splice(index, 1); // Удаляем старую вспышку
+                }
+            });
+
+            requestAnimationFrame(render);
+        }
+        render();
+
+               // Кнопка Стоп/Старт
+        document.getElementById('toggle-btn').onclick = function() {
+            var btn = document.getElementById('toggle-btn');
+            if (isMonitoringActive) {
+                clearInterval(monitorInterval);
+                isMonitoringActive = false;
+                btn.innerText = "Запустить"; btn.className = "btn-start";
+            } else {
+                monitorInterval = setInterval(updateMonitors, 2000);
+                isMonitoringActive = true;
+                btn.innerText = "Остановить"; btn.className = "btn-stop";
+            }
+        };
+
+        monitorInterval = setInterval(updateMonitors, 2000);
+    };
+
+    function addLogToScreen(event) {
+        var container = document.getElementById('log-container');
+        var entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerHTML = '[' + new Date().toLocaleTimeString() + '] 3D-УГРОЗА: <span style="color:#ff0055;font-weight:bold;">' + event.trafficType + '</span> | IP: ' + event.ipAddress + ' | Геолокация: ' + event.country;
+        container.insertBefore(entry, container.firstChild);
+        if (container.children.length > 30) container.removeChild(container.lastChild);
+
+        // Добавляем атаку на 3D-глобус (переводим широту и долготу в радианы сферы)
+        var latRad = (event.latitude / 180) * Math.PI;
+        var lngRad = (event.longitude / 180) * Math.PI;
+        attacks.push({ lat: latRad, lng: lngRad, r: 2 });
+    }
+
+    function updateMonitors() {
+        fetch('/api/events')
+            .then(function(res) { return res.json(); })
+            .then(function(events) {
+                events.forEach(addLogToScreen);
+            })
+            .catch(function(err) { console.log("Waiting data..."); });
+    }
+</script>
+<script th:src="@{/js/matrix-simulation.js}"></script>
+</body>
+</html>
+l>
